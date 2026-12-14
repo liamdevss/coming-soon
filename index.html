@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming soon</title>
+  <meta name="description" content="Something new is on the way. Check back soon.">
+  <meta name="color-scheme" content="light">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #0a0a0a;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      margin-bottom: 28px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    p {
+      margin: 16px 0 0;
+      max-width: 40ch;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #6b6b6b;
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #a1a1a1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="dot" aria-hidden="true"></div>
+    <h1>Coming soon</h1>
+    <p>We're working on something new. Check back soon.</p>
+  </main>
+  <footer>&copy; <span id="year">2026</span></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

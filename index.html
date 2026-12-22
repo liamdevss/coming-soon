@@ -5,16 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coming soon</title>
   <meta name="description" content="Something new is on the way. Check back soon.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coming soon">
+  <meta property="og:description" content="Something new is on the way. Check back soon.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3Ecircle%7Bfill:%230a0a0a%7D@media(prefers-color-scheme:dark)%7Bcircle%7Bfill:%23fafafa%7D%7D%3C/style%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3C/svg%3E">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
-    html, body { height: 100%; }
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #0a0a0a;
+      --muted: #666666;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0a;
+        --text: #fafafa;
+        --muted: #a1a1a1;
+      }
+    }
 
     body {
       margin: 0;
-      background: #ffffff;
-      color: #0a0a0a;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       display: flex;
@@ -31,36 +52,40 @@
       text-align: center;
     }
 
+    .nowrap { white-space: nowrap; }
+
     .dot {
-      width: 8px;
-      height: 8px;
+      display: inline-block;
+      width: 0.15em;
+      height: 0.15em;
+      margin-left: 0.07em;
       border-radius: 50%;
-      background: #0a0a0a;
-      margin-bottom: 28px;
+      background: currentColor;
       animation: pulse 2.4s ease-in-out infinite;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(40px, 7vw, 64px);
+      font-size: clamp(2.5rem, 11vw, 7rem);
       font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
+      letter-spacing: -0.045em;
+      line-height: 1;
     }
 
     p {
-      margin: 16px 0 0;
+      margin: 24px 0 0;
       max-width: 40ch;
-      font-size: 17px;
+      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+      text-wrap: balance;
       line-height: 1.55;
-      color: #6b6b6b;
+      color: var(--muted);
     }
 
     footer {
       padding: 24px;
       text-align: center;
-      font-size: 13px;
-      color: #a1a1a1;
+      font-size: 0.8125rem;
+      color: var(--muted);
     }
 
     @keyframes pulse {
@@ -75,9 +100,8 @@
 </head>
 <body>
   <main>
-    <div class="dot" aria-hidden="true"></div>
-    <h1>Coming soon</h1>
-    <p>We're working on something new. Check back soon.</p>
+    <h1>Coming <span class="nowrap">soon<span class="dot" aria-hidden="true"></span></span></h1>
+    <p>We're working on something new.<br>Check back soon.</p>
   </main>
   <footer>&copy; <span id="year">2026</span></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
